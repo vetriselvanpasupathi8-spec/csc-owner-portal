@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Organizations Preview</title>
+  <style>
+    :root{--primary:#1f4ed8;--muted:#f1f5f9;--card:#ffffff;--accent:#10b981;--danger:#f59e0b}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#eef6ff}
+    .app{display:flex;min-height:100vh}
+    .sidebar{width:260px;background:#1f417e;color:white;padding:28px 20px;box-sizing:border-box}
+    .logo{height:60px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:28px}
+    .nav{margin-top:10px}
+    .nav a{display:block;color:#cfe0ff;padding:10px 12px;border-radius:8px;text-decoration:none;margin-bottom:6px}
+    .nav a.active{background:rgba(255,255,255,0.06);}
+    .main{flex:1;padding:28px}
+    .panel{background:var(--card);border-radius:14px;padding:28px;border:1px solid rgba(15,23,42,0.04);box-shadow:0 1px 2px rgba(8,15,30,0.02)}
+    .header{display:flex;justify-content:space-between;align-items:flex-start}
+    .title{font-size:28px;font-weight:700;color:#07133a;margin:0}
+    .subtitle{color:#64748b;margin-top:6px}
+    .controls{display:flex;gap:12px;align-items:center}
+    .btn{background:#fff;border-radius:10px;padding:10px 14px;border:1px solid rgba(15,23,42,0.06);cursor:pointer}
+    .btn.primary{background:var(--primary);color:#fff;border:none;padding:10px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(79,70,229,0.14)}
+    .search{margin-top:18px;background:#fff;border-radius:12px;padding:10px 14px;border:1px solid rgba(15,23,42,0.04);max-width:680px}
+    .filters{margin-top:18px;display:flex;gap:10px}
+    .filter{background:#fff;padding:6px 10px;border-radius:999px;border:1px solid rgba(15,23,42,0.06)}
+    .filter.active{background:var(--primary);color:#fff}
+    .list{margin-top:20px}
+    .card{display:flex;align-items:center;gap:20px;padding:18px;border-radius:12px;background:#fff;border:1px solid rgba(15,23,42,0.04);margin-bottom:12px}
+    .avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0f172a}
+    .meta{flex:1;min-width:0}
+    .name{font-weight:600;color:#07133a}
+    .sub{color:#6b7280;font-size:13px;margin-top:4px}
+    .usage{width:260px;text-align:center}
+    .usage .label{font-weight:600;color:#07133a}
+    .bar{height:8px;background:#f1f5f9;border-radius:999px;margin-top:8px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:var(--accent);width:40%}
+    .modules{width:160px;color:#334155;text-align:left}
+    .created{width:110px;color:#64748b}
+    .status{width:110px;text-align:center}
+    .status .pill{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:20px;background:#ecfdf5;color:#047857}
+    .status .pill.inactive{background:#fff7ed;color:#92400e}
+    .actions{width:48px;text-align:center}
+    /* avatar colors */
+    .c1{background:#e6fffa;color:#065f46}
+    .c2{background:#eef2ff;color:#3730a3}
+    .c3{background:#fff1f2;color:#9f1239}
+    .c4{background:#fff7ed;color:#92400e}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">LOGO</div>
+      <nav class="nav">
+        <a class="active">Dashboard</a>
+        <a class="active" style="background:rgba(255,255,255,0.06);">Organizations</a>
+        <a>Subscriptions</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="panel">
+        <div class="header">
+          <div>
+            <h1 class="title">Organizations</h1>
+            <div class="subtitle">Client organizations and their tenant configuration.</div>
+            <div class="search"><input placeholder="Search by name or subdomain..." style="width:100%;border:0;outline:none;font-size:14px" /></div>
+          </div>
+          <div class="controls">
+            <button class="btn">Refresh</button>
+            <button class="btn primary">+ New organization</button>
+          </div>
+        </div>
+
+        <div class="filters"><div class="filter active">All 5</div><div class="filter">Active 4</div><div class="filter">Inactive 1</div></div>
+
+        <div class="list">
+          <!-- Row -->
+          <div class="card">
+            <div class="avatar c1">D</div>
+            <div class="meta">
+              <div class="name">Acme Sports Club</div>
+              <div class="sub">acme.csc.app · Corporate</div>
+            </div>
+            <div class="usage">
+              <div class="label">487 / 500</div>
+              <div class="bar"><i style="width:97%"></i></div>
+            </div>
+            <div class="modules">12 / 15 modules</div>
+            <div class="created">12/03/26</div>
+            <div class="status"><span class="pill">● Active</span></div>
+            <div class="actions">⋮</div>
+          </div>
+
+          <div class="card">
+            <div class="avatar c2">M</div>
+            <div class="meta">
+              <div class="name">Meridian Corporate Games</div>
+              <div class="sub">meridian.csc.app · Corporate</div>
+            </div>
+            <div class="usage">
+              <div class="label">Unlimited</div>
+              <div class="bar"><i style="width:100%"></i></div>
+            </div>
+            <div class="modules">10 / 15 modules</div>
+            <div class="created">05/01/26</div>
+            <div class="status"><span class="pill">● Active</span></div>
+            <div class="actions">⋮</div>
+          </div>
+
+          <div class="card">
+            <div class="avatar c3">P</div>
+            <div class="meta">
+              <div class="name">Pinecrest Wellness</div>
+              <div class="sub">pinecrest.csc.app · Nonprofit</div>
+            </div>
+            <div class="usage">
+              <div class="label">200 / 200</div>
+              <div class="bar"><i style="width:100%"></i></div>
+            </div>
+            <div class="modules">6 / 15 modules</div>
+            <div class="created">20/11/25</div>
+            <div class="status"><span class="pill inactive">● Inactive</span></div>
+            <div class="actions">⋮</div>
+          </div>
+
+          <div class="card">
+            <div class="avatar c4">S</div>
+            <div class="meta">
+              <div class="name">Solstice Health Network</div>
+              <div class="sub">solstice.csc.app · Corporate</div>
+            </div>
+            <div class="usage">
+              <div class="label">1,000 / 1,000</div>
+              <div class="bar"><i style="width:100%"></i></div>
+            </div>
+            <div class="modules">14 / 15 modules</div>
+            <div class="created">02/06/26</div>
+            <div class="status"><span class="pill">● Active</span></div>
+            <div class="actions">⋮</div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
